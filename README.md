@@ -12,7 +12,12 @@
 ## 배포 흐름
 
 1. `main`에 push (또는 Actions 탭에서 **Deploy to GitHub Pages** 수동 실행)
-2. `.github/workflows/deploy.yml`이 프로젝트 종류를 자동 판별 → 빌드 → Pages 아티팩트 업로드
+2. `.github/workflows/`의 배포 워크플로(`deploy.yml`)가 프로젝트 종류를 자동 판별 → 빌드 → Pages 아티팩트 업로드
 3. `deploy` 잡이 Pages에 배포 → 몇 분 안에 https://mbjupiter.github.io/ 반영
 
 배포 상태는 저장소의 **Actions** 탭에서 확인할 수 있습니다.
+
+## 저장소 설정
+
+- **Settings → Pages → Build and deployment → Source: `GitHub Actions`** 로 설정되어 있어야 위 워크플로가 배포할 수 있습니다.
+- 워크플로 파일 이름은 현재 `deploy.yml` 앞에 공백이 하나 들어가 있습니다(`.github/workflows/ deploy.yml`). 이름을 바꾸려면 GitHub 웹에서 파일명을 수정하면 됩니다.
