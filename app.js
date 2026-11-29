@@ -460,7 +460,7 @@
 
   function renderBrowse() {
     var items = filterItems();
-    els.browseCount.textContent = items.length + "문장";
+    els.browseCount.textContent = items.length + "개";
     els.clearSearch.hidden = !browse.q;
     var empty = browse.q || browse.cat !== "전체" || browse.onlyDone
       ? '<div class="empty"><strong>조건에 맞는 문장이 없어요</strong>검색어나 필터를 바꿔 보세요.</div>'
@@ -473,7 +473,7 @@
   function renderSaved() {
     var items = TRAVEL_SENTENCES.filter(function (item) { return isStarred(item.id); })
       .sort(function (a, b) { return a.day - b.day || a.id - b.id; });
-    els.savedCount.textContent = items.length + "문장";
+    els.savedCount.textContent = items.length + "개";
     renderCards(
       els.savedList,
       items,
