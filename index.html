@@ -2,251 +2,137 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>승준님의 웹앱 공간</title>
-  <meta name="description" content="승준님의 웹앱 공간 — GitHub Pages 자동 배포가 준비되었습니다." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b5bd6'/%3E%3Cpath d='M18 40l10-16 8 12 4-6 6 10z' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #f6f7fb;
-      --bg-glow-1: rgba(91, 91, 214, 0.22);
-      --bg-glow-2: rgba(56, 189, 248, 0.18);
-      --surface: rgba(255, 255, 255, 0.78);
-      --surface-border: rgba(17, 20, 45, 0.08);
-      --text: #101431;
-      --text-muted: #5b6178;
-      --accent: #4f46e5;
-      --accent-soft: rgba(79, 70, 229, 0.1);
-      --success: #0f9d58;
-      --success-soft: rgba(15, 157, 88, 0.12);
-      --shadow: 0 18px 50px -22px rgba(16, 20, 49, 0.35);
-      --radius: 20px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b0d18;
-        --bg-glow-1: rgba(99, 102, 241, 0.3);
-        --bg-glow-2: rgba(14, 165, 233, 0.22);
-        --surface: rgba(23, 27, 46, 0.72);
-        --surface-border: rgba(255, 255, 255, 0.09);
-        --text: #eef0fa;
-        --text-muted: #a2a8c2;
-        --accent: #a5b4fc;
-        --accent-soft: rgba(165, 180, 252, 0.14);
-        --success: #4ade80;
-        --success-soft: rgba(74, 222, 128, 0.14);
-        --shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.8);
-      }
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
-    body {
-      margin: 0;
-      min-height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(20px, 5vw, 56px);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
-        "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(60% 60% at 12% 8%, var(--bg-glow-1) 0%, transparent 60%),
-        radial-gradient(55% 55% at 88% 92%, var(--bg-glow-2) 0%, transparent 62%);
-      background-attachment: fixed;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 720px;
-      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .wrap { animation: none; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: clamp(26px, 5vw, 44px);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--success);
-      background: var(--success-soft);
-    }
-
-    .badge .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 0 4px var(--success-soft);
-    }
-
-    h1 {
-      margin: 22px 0 10px;
-      font-size: clamp(1.75rem, 5.2vw, 2.5rem);
-      line-height: 1.24;
-      letter-spacing: -0.035em;
-      font-weight: 800;
-    }
-
-    h1 .grad {
-      background: linear-gradient(96deg, var(--accent) 0%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .lead {
-      margin: 0;
-      font-size: clamp(1rem, 2.4vw, 1.08rem);
-      color: var(--text-muted);
-      letter-spacing: -0.012em;
-    }
-
-    .steps {
-      margin: 30px 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .steps li {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 15px 17px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      border: 1px solid transparent;
-      font-size: 0.95rem;
-      letter-spacing: -0.012em;
-    }
-
-    .steps .num {
-      flex: 0 0 auto;
-      width: 24px;
-      height: 24px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-top: 1px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .steps .num { color: #10143a; }
-    }
-
-    .steps strong { font-weight: 700; }
-
-    .steps code {
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.86em;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(127, 127, 160, 0.16);
-    }
-
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid var(--surface-border);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.15s ease;
-    }
-
-    footer a:hover,
-    footer a:focus-visible { border-bottom-color: currentColor; }
-
-    .links { display: flex; flex-wrap: wrap; gap: 16px; }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>여행 영어·일본어 하루 2문장</title>
+  <meta name="description" content="여행지에서 바로 쓰는 영어·일본 여행 회화를 하루 2문장씩, 30일 동안 비교하며 익히는 학습 앱입니다." />
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="여행 2문장" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7490'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='sans-serif' fill='%23ffffff'%3E%E2%9C%88%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="wrap">
-    <section class="card">
-      <span class="badge"><span class="dot" aria-hidden="true"></span>배포 준비 완료</span>
+  <div class="app">
+    <header class="app-header">
+      <div class="head-row">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">🌏</span>
+          <div class="brand-text">
+            <h1>여행 2문장</h1>
+            <p>영어 &amp; 일본어 · 하루 두 마디</p>
+          </div>
+        </div>
+        <button id="speedBtn" class="speed-btn" type="button" aria-pressed="false" title="듣기 속도 바꾸기">
+          <span id="speedLabel">1.0x</span>
+        </button>
+      </div>
 
-      <h1>승준님의<br /><span class="grad">웹앱 공간</span></h1>
-      <p class="lead">GitHub Pages 자동 배포가 준비되었습니다. 이제 파일만 올리면 이 주소로 바로 서비스됩니다.</p>
+      <div class="stats" role="status" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">연속 학습</span>
+          <span class="stat-value"><span id="streakVal">0</span><small>일</small> <span class="flame" aria-hidden="true">🔥</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">오늘</span>
+          <span class="stat-value" id="todayVal">0/2</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">전체 문장</span>
+          <span class="stat-value" id="totalVal">0/60</span>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
 
-      <ol class="steps">
-        <li>
-          <span class="num" aria-hidden="true">1</span>
-          <span><strong>파일 올리기</strong> — <code>main</code> 브랜치에 HTML/CSS/JS를 push 하거나, <code>package.json</code>이 있는 프로젝트를 올립니다.</span>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">2</span>
-          <span><strong>자동 빌드·배포</strong> — GitHub Actions가 push를 감지해 빌드하고 Pages에 올립니다.</span>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">3</span>
-          <span><strong>주소에서 확인</strong> — 잠시 뒤 <code>mbjupiter.github.io</code> 에 그대로 반영됩니다.</span>
-        </li>
-      </ol>
+    <main>
+      <!-- 오늘의 2문장 -->
+      <section id="view-today" class="view" role="tabpanel" aria-labelledby="tab-today">
+        <div class="day-nav">
+          <button id="prevDay" class="day-arrow" type="button" aria-label="이전 날">‹</button>
+          <label class="day-select-wrap">
+            <span class="sr-only">학습할 날 선택</span>
+            <select id="daySelect"></select>
+          </label>
+          <button id="nextDay" class="day-arrow" type="button" aria-label="다음 날">›</button>
+        </div>
 
-      <footer>
-        <span>&copy; <span id="year">2026</span> mbjupiter</span>
-        <span class="links">
-          <a href="https://github.com/mbjupiter/mbjupiter.github.io">저장소</a>
-          <a href="https://github.com/mbjupiter/mbjupiter.github.io/actions">배포 기록</a>
-        </span>
-      </footer>
-    </section>
-  </main>
+        <div class="day-head">
+          <div class="day-title">
+            <span class="day-badge">DAY <span id="dayNum">1</span></span>
+            <h2 id="dayTheme">공항 체크인</h2>
+            <span id="todayBadge" class="today-badge">오늘의 학습</span>
+          </div>
+          <p class="day-meta" id="dayMeta">2문장 중 0문장 완료</p>
+        </div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+        <div class="today-tools">
+          <button id="recallBtn" class="tool-btn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🙈</span> <span id="recallLabel">가리고 외우기</span>
+          </button>
+          <button id="backTodayBtn" class="tool-btn ghost" type="button" hidden>오늘로 돌아가기</button>
+        </div>
+
+        <p id="recallHint" class="recall-hint" hidden>가린 카드를 탭하면 정답이 보여요. 한국어 뜻만 보고 말해 보세요.</p>
+        <p id="voiceNotice" class="voice-notice" hidden></p>
+
+        <div id="todayCards" class="card-list"></div>
+
+        <button id="dayDoneBtn" class="day-done-btn" type="button">
+          <span aria-hidden="true">✅</span> 오늘 2문장 학습 완료
+        </button>
+        <p class="day-done-note" id="dayDoneNote"></p>
+      </section>
+
+      <!-- 둘러보기 -->
+      <section id="view-browse" class="view" role="tabpanel" aria-labelledby="tab-browse" hidden>
+        <div class="browse-head">
+          <h2 class="section-title">전체 문장 <span class="count" id="browseCount"></span></h2>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input id="searchInput" type="search" inputmode="search" autocomplete="off"
+                   placeholder="한국어·영어·일본어로 검색" aria-label="문장 검색" />
+            <button id="clearSearch" class="clear-search" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <div id="categoryChips" class="chips" role="group" aria-label="카테고리 필터"></div>
+          <label class="check-toggle">
+            <input type="checkbox" id="onlyDone" />
+            <span>완료한 문장만 보기</span>
+          </label>
+        </div>
+        <div id="browseList" class="card-list"></div>
+      </section>
+
+      <!-- 즐겨찾기 -->
+      <section id="view-saved" class="view" role="tabpanel" aria-labelledby="tab-saved" hidden>
+        <h2 class="section-title">저장한 문장 <span class="count" id="savedCount"></span></h2>
+        <p class="section-desc">여행 전에 ⭐를 눌러 모아 둔 문장이에요.</p>
+        <div id="savedList" class="card-list"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" role="tablist" aria-label="화면 이동">
+      <button id="tab-today" class="tab active" type="button" role="tab" data-view="today" aria-controls="view-today" aria-selected="true">
+        <span class="tab-icon" aria-hidden="true">📅</span><span>오늘</span>
+      </button>
+      <button id="tab-browse" class="tab" type="button" role="tab" data-view="browse" aria-controls="view-browse" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">📚</span><span>둘러보기</span>
+      </button>
+      <button id="tab-saved" class="tab" type="button" role="tab" data-view="saved" aria-controls="view-saved" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">⭐</span><span>즐겨찾기</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

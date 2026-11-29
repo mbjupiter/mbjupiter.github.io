@@ -1,0 +1,21 @@
+{
+  "name": "여행 영어·일본어 하루 2문장",
+  "short_name": "여행 2문장",
+  "description": "여행지에서 바로 쓰는 영어·일본어 회화를 하루 2문장씩 30일 동안 비교하며 익히는 학습 앱",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ec",
+  "theme_color": "#0e7490",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
