@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>승준님의 웹앱 공간</title>
+  <meta name="description" content="승준님의 웹앱 공간 — GitHub Pages 자동 배포가 준비되었습니다." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b5bd6'/%3E%3Cpath d='M18 40l10-16 8 12 4-6 6 10z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --bg-glow-1: rgba(91, 91, 214, 0.22);
+      --bg-glow-2: rgba(56, 189, 248, 0.18);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-border: rgba(17, 20, 45, 0.08);
+      --text: #101431;
+      --text-muted: #5b6178;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --success: #0f9d58;
+      --success-soft: rgba(15, 157, 88, 0.12);
+      --shadow: 0 18px 50px -22px rgba(16, 20, 49, 0.35);
+      --radius: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d18;
+        --bg-glow-1: rgba(99, 102, 241, 0.3);
+        --bg-glow-2: rgba(14, 165, 233, 0.22);
+        --surface: rgba(23, 27, 46, 0.72);
+        --surface-border: rgba(255, 255, 255, 0.09);
+        --text: #eef0fa;
+        --text-muted: #a2a8c2;
+        --accent: #a5b4fc;
+        --accent-soft: rgba(165, 180, 252, 0.14);
+        --success: #4ade80;
+        --success-soft: rgba(74, 222, 128, 0.14);
+        --shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 5vw, 56px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+        "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60% 60% at 12% 8%, var(--bg-glow-1) 0%, transparent 60%),
+        radial-gradient(55% 55% at 88% 92%, var(--bg-glow-2) 0%, transparent 62%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wrap { animation: none; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(26px, 5vw, 44px);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 4px var(--success-soft);
+    }
+
+    h1 {
+      margin: 22px 0 10px;
+      font-size: clamp(1.75rem, 5.2vw, 2.5rem);
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+
+    h1 .grad {
+      background: linear-gradient(96deg, var(--accent) 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: clamp(1rem, 2.4vw, 1.08rem);
+      color: var(--text-muted);
+      letter-spacing: -0.012em;
+    }
+
+    .steps {
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      letter-spacing: -0.012em;
+    }
+
+    .steps .num {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .steps .num { color: #10143a; }
+    }
+
+    .steps strong { font-weight: 700; }
+
+    .steps code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(127, 127, 160, 0.16);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--surface-border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    footer a:hover,
+    footer a:focus-visible { border-bottom-color: currentColor; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <span class="badge"><span class="dot" aria-hidden="true"></span>배포 준비 완료</span>
+
+      <h1>승준님의<br /><span class="grad">웹앱 공간</span></h1>
+      <p class="lead">GitHub Pages 자동 배포가 준비되었습니다. 이제 파일만 올리면 이 주소로 바로 서비스됩니다.</p>
+
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <span><strong>파일 올리기</strong> — <code>main</code> 브랜치에 HTML/CSS/JS를 push 하거나, <code>package.json</code>이 있는 프로젝트를 올립니다.</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <span><strong>자동 빌드·배포</strong> — GitHub Actions가 push를 감지해 빌드하고 Pages에 올립니다.</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <span><strong>주소에서 확인</strong> — 잠시 뒤 <code>mbjupiter.github.io</code> 에 그대로 반영됩니다.</span>
+        </li>
+      </ol>
+
+      <footer>
+        <span>&copy; <span id="year">2026</span> mbjupiter</span>
+        <span class="links">
+          <a href="https://github.com/mbjupiter/mbjupiter.github.io">저장소</a>
+          <a href="https://github.com/mbjupiter/mbjupiter.github.io/actions">배포 기록</a>
+        </span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

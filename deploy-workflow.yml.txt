@@ -1,0 +1,99 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect project type
+        id: detect
+        run: |
+          if [ -f package.json ]; then
+            echo "mode=node" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=static" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js
+        if: steps.detect.outputs.mode == 'node'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        if: steps.detect.outputs.mode == 'node'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Build
+        if: steps.detect.outputs.mode == 'node'
+        run: npm run build
+
+      - name: Resolve build output directory
+        id: out
+        if: steps.detect.outputs.mode == 'node'
+        run: |
+          if [ -d dist ]; then
+            echo "dir=dist" >> "$GITHUB_OUTPUT"
+          elif [ -d build ]; then
+            echo "dir=build" >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=dist" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload Pages artifact (built app)
+        if: steps.detect.outputs.mode == 'node'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.out.outputs.dir }}
+
+      - name: Stage static files
+        if: steps.detect.outputs.mode == 'static'
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          if [ -d public ]; then
+            cp -R public/. _site/
+          else
+            tar -c --exclude='./.git' --exclude='./.github' --exclude='./_site' . | tar -x -C _site
+          fi
+          echo "--- files to publish ---"
+          find _site -maxdepth 2 | sort | head -50
+
+      - name: Upload Pages artifact (static site)
+        if: steps.detect.outputs.mode == 'static'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
