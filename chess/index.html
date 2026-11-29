@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>체스 첫걸음 — 규칙·전술·노하우</title>
+  <meta name="description" content="8x8 인터랙티브 체스판으로 기물의 움직임과 특수 규칙을 익히고, 12개의 전술 퍼즐과 실전 노하우를 함께 배우는 입문용 체스 학습 앱입니다." />
+  <meta name="theme-color" content="#f5f1e6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14150f" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="체스 첫걸음" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css?v=1" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="head-row">
+        <div class="brand">
+          <span class="logo" id="logo" aria-hidden="true"></span>
+          <div class="brand-text">
+            <h1>체스 첫걸음</h1>
+            <p>규칙 · 전술 · 실전 노하우</p>
+          </div>
+        </div>
+        <div class="progress-chips" role="status" aria-live="polite">
+          <span class="chip"><span class="chip-k">퍼즐</span> <b id="puzzleCount">0/12</b></span>
+          <span class="chip"><span class="chip-k">레슨</span> <b id="lessonCount">0/11</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 규칙 & 기물 -->
+      <section id="view-rules" class="view" role="tabpanel" aria-labelledby="tab-rules">
+        <div class="section-head">
+          <h2 class="section-title">기물 익히기</h2>
+          <p class="section-desc">기물을 고르면 움직일 수 있는 칸이 표시됩니다. 칸을 눌러 직접 움직여 보세요.</p>
+        </div>
+
+        <div class="piece-tabs" id="pieceTabs" role="group" aria-label="기물 선택"></div>
+
+        <div class="board-wrap">
+          <div class="board" id="rulesBoard" aria-label="기물 연습 체스판"></div>
+        </div>
+        <p class="board-status" id="rulesStatus">기물을 선택하세요.</p>
+
+        <article class="info-card" id="pieceInfo"></article>
+
+        <div class="section-head spaced">
+          <h2 class="section-title">특수 규칙</h2>
+          <p class="section-desc">체스판에서 직접 해 보며 익히는 규칙입니다. 항목을 눌러 펼쳐 보세요.</p>
+        </div>
+        <div class="rule-list" id="ruleList"></div>
+      </section>
+
+      <!-- 전술 퍼즐 -->
+      <section id="view-puzzles" class="view" role="tabpanel" aria-labelledby="tab-puzzles" hidden>
+        <div class="puzzle-head">
+          <div class="puzzle-meta">
+            <span class="badge" id="puzzleTheme">전술</span>
+            <span class="puzzle-index" id="puzzleIndex">1 / 12</span>
+          </div>
+          <h2 class="puzzle-title" id="puzzleTitle">퍼즐</h2>
+          <p class="puzzle-goal" id="puzzleGoal">목표</p>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="puzzleBoard" aria-label="전술 퍼즐 체스판"></div>
+        </div>
+
+        <p class="feedback" id="puzzleFeedback" aria-live="polite">백 차례입니다. 정답 수를 찾아 두세요.</p>
+
+        <div class="btn-row">
+          <button class="btn ghost" id="hintBtn" type="button">💡 힌트</button>
+          <button class="btn ghost" id="revealBtn" type="button">👀 정답 보기</button>
+          <button class="btn ghost" id="resetBtn" type="button">↺ 다시 풀기</button>
+        </div>
+
+        <article class="explain-card" id="puzzleExplain" hidden></article>
+
+        <div class="puzzle-nav">
+          <button class="btn arrow" id="prevPuzzle" type="button" aria-label="이전 퍼즐">‹</button>
+          <button class="btn ghost" id="nextPuzzleBtn" type="button">다음 퍼즐 →</button>
+          <button class="btn arrow" id="nextPuzzle" type="button" aria-label="다음 퍼즐">›</button>
+        </div>
+
+        <div class="section-head spaced">
+          <h2 class="section-title">퍼즐 목록</h2>
+          <p class="section-desc">맞힌 퍼즐은 ✓ 로 표시됩니다.</p>
+        </div>
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+      </section>
+
+      <!-- 실전 노하우 -->
+      <section id="view-tips" class="view" role="tabpanel" aria-labelledby="tab-tips" hidden>
+        <div class="section-head">
+          <h2 class="section-title">실전 노하우</h2>
+          <p class="section-desc">오프닝부터 엔드게임까지, 초보가 꼭 알아야 할 원칙만 골랐습니다. 읽은 레슨은 저장됩니다.</p>
+        </div>
+        <div class="lesson-filter" id="lessonFilter"></div>
+        <div class="lesson-list" id="lessonList"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" role="tablist" aria-label="화면 이동">
+      <button id="tab-rules" class="tab active" role="tab" aria-selected="true" data-view="rules" type="button">
+        <span class="tab-ico" aria-hidden="true">♟</span>
+        <span class="tab-label">규칙 &amp; 기물</span>
+      </button>
+      <button id="tab-puzzles" class="tab" role="tab" aria-selected="false" data-view="puzzles" type="button">
+        <span class="tab-ico" aria-hidden="true">⚔</span>
+        <span class="tab-label">전술 퍼즐</span>
+      </button>
+      <button id="tab-tips" class="tab" role="tab" aria-selected="false" data-view="tips" type="button">
+        <span class="tab-ico" aria-hidden="true">📖</span>
+        <span class="tab-label">실전 노하우</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="./app.js?v=1"></script>
+</body>
+</html>

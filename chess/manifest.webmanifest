@@ -1,0 +1,14 @@
+{
+  "name": "체스 첫걸음 — 규칙·전술·노하우",
+  "short_name": "체스 첫걸음",
+  "description": "인터랙티브 체스판으로 기물과 특수 규칙을 익히고, 전술 퍼즐과 실전 노하우를 배우는 입문용 체스 학습 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1e6",
+  "theme_color": "#14584a",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
