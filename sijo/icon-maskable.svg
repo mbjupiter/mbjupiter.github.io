@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="시조 한 수">
+  <rect width="512" height="512" fill="#f1e6cd"/>
+  <g fill="none" stroke="#8c3b2e" stroke-linecap="round" opacity="0.85">
+    <path d="M170 200c34-14 64-14 90 0" stroke-width="9"/>
+    <path d="M170 244h90M170 282h90" stroke-width="9"/>
+    <path d="M170 324c28 18 58 22 90 12" stroke-width="9"/>
+  </g>
+  <rect x="300" y="300" width="90" height="90" rx="9" fill="#8c3b2e"/>
+  <text x="345" y="366" font-family="'Batang','Nanum Myeongjo',serif" font-size="60" fill="#f1e6cd" text-anchor="middle">詩</text>
+</svg>
