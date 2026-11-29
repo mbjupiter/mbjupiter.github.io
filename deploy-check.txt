@@ -1,3 +1,0 @@
-GitHub Pages 자동 배포 테스트
-생성 시각: 2026-11-29 18:44:10 KST
-저장소: mbjupiter/mbjupiter.github.io
