@@ -399,9 +399,10 @@
 
     var complete = isDayComplete(viewDay);
     els.dayDoneBtn.classList.toggle("is-done", complete);
+    var doneLabel = viewDay === today ? "오늘 2문장 학습 완료" : "이 날 2문장 학습 완료";
     els.dayDoneBtn.innerHTML = complete
       ? '<span aria-hidden="true">✅</span> Day ' + viewDay + " 학습 완료됨"
-      : '<span aria-hidden="true">✅</span> 이 날 2문장 학습 완료';
+      : '<span aria-hidden="true">✅</span> ' + doneLabel;
 
     if (complete) {
       var nextDay = viewDay + 1;
