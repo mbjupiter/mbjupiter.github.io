@@ -112,7 +112,8 @@ export function pieceSVG(type, color, cls = '') {
     `<defs>` +
     `<clipPath id="c${id}">${all}</clipPath>` +
     `</defs>` +
-    `<g class="pc-out" filter="url(#pcShadow)">${all}</g>` +
+    `<ellipse class="pc-shadow" cx="22.5" cy="40.3" rx="11.9" ry="2.1"/>` +
+    `<g class="pc-out">${all}</g>` +
     `<g class="pc-body">${all}</g>` +
     `<g clip-path="url(#c${id})">` +
     `<rect class="pc-hl" x="0" y="0" width="45" height="45" fill="url(#pcHl)"/>` +
@@ -150,9 +151,6 @@ export const GRADIENT_DEFS = `
       <stop offset="0.5" stop-color="#2a1a08" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#2a1a08" stop-opacity="0"/>
     </radialGradient>
-    <filter id="pcShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0.35" dy="0.9" stdDeviation="0.55" flood-color="#1c1206" flood-opacity="0.34"/>
-    </filter>
   </defs>
 </svg>`;
 

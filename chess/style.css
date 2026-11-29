@@ -182,6 +182,8 @@ body {
 .pc-body > * { fill: url(#pgW); }
 .pc-b .pc-body > * { fill: url(#pgB); }
 .pc-inner > * { fill: none; stroke: var(--pc-inner); stroke-width: 1.5; stroke-linejoin: round; }
+.pc-shadow { fill: #2a1a08; opacity: .26; }
+.pc-b .pc-shadow { fill: #000; opacity: .34; }
 .pc-hl { opacity: .5; }
 .pc-sh { opacity: .42; }
 .pc-b .pc-hl { opacity: .26; }

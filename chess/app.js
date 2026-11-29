@@ -1,6 +1,6 @@
 import { Chess } from './vendor/chess.js';
-import { pieceSVG, GRADIENT_DEFS } from './pieces.js?v=3';
-import { PIECE_INFO, RULE_DEMOS, PUZZLES, LESSONS } from './data.js?v=3';
+import { pieceSVG, GRADIENT_DEFS } from './pieces.js?v=4';
+import { PIECE_INFO, RULE_DEMOS, PUZZLES, LESSONS } from './data.js?v=4';
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const PIECE_NAMES = { p: '폰', n: '나이트', b: '비숍', r: '룩', q: '퀸', k: '킹' };
@@ -24,6 +24,11 @@ function saveProgress() {
 
 /* ────────────────────────── 체스판 ────────────────────────── */
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* 체크/메이트 표시(+ #)를 제거해 수를 비교합니다. */
+function normSan(san) {
+  return String(san || '').replace(/[+#!?]+$/, '');
+}
 
 function findKing(chess, color) {
   for (const f of FILES) {
@@ -113,11 +118,11 @@ class BoardView {
       const piece = this.chess.get(sq);
       const tgt = this.targets.get(sq);
       let html = '';
-      if (piece) html += pieceSVG(piece.type, piece.color);
       if (this.lastMove && (this.lastMove.from === sq || this.lastMove.to === sq)) {
         html += '<span class="ov ov-move"></span>';
       }
       if (checkSq === sq) html += '<span class="ov ov-check"></span>';
+      if (piece) html += pieceSVG(piece.type, piece.color);
       if (tgt) html += tgt.captured ? '<span class="ov ov-ring"></span>' : '<span class="ov ov-dot"></span>';
       if (this.selected === sq) html += '<span class="ov ov-sel"></span>';
       if (sq[0] === 'a') html += `<span class="coord rank">${sq[1]}</span>`;
@@ -308,7 +313,7 @@ RULE_DEMOS.forEach((demo, i) => {
         onMove: (mv) => {
           const played = board.apply(mv);
           if (!played) return;
-          const ok = demo.accept.includes(played.san);
+          const ok = demo.accept.some((a) => normSan(a) === normSan(played.san));
           if (ok) {
             statusEl.className = 'rule-status ok';
             statusEl.textContent = demo.success;
