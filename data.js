@@ -158,7 +158,7 @@ const TRAVEL_SENTENCES = [
     id: 10, day: 5, category: "교통/길찾기",
     situation: "표를 살 때",
     ko: "시내까지 편도 표 한 장 주세요.",
-    en: "One one-way ticket to downtown, please.",
+    en: "A one-way ticket to downtown, please.",
     enTip: "왕복은 ‘round trip’. ‘one-way’와 ‘round trip’은 어디서나 통하는 기본 단어예요.",
     ja: "市内までの片道切符を一枚ください。",
     jaKana: "しないまでのかたみちきっぷをいちまいください",
@@ -235,7 +235,7 @@ const TRAVEL_SENTENCES = [
     ja: "ここから歩いて行けますか。",
     jaKana: "ここからあるいていけますか",
     jaKo: "코코카라 아루이테 이케마스카",
-    jaTip: "‘歩いて(あるいて)’가 걸어서. ‘行けますか’는 갈 수 있나요예요.",
+    jaTip: "‘歩いて(あるいて)’가 걸어서. ‘行けますか’는 ‘갈 수 있나요’예요.",
   },
 
   /* ── Day 9 ── */
@@ -547,7 +547,7 @@ const TRAVEL_SENTENCES = [
     ja: "試着してもいいですか。",
     jaKana: "しちゃくしてもいいですか",
     jaKo: "시챠쿠시테모 이-데스카",
-    jaTip: "‘試着(しちゃく)’가 입어 보기. ‘してもいいですか’는 해도 되나요예요.",
+    jaTip: "‘試着(しちゃく)’가 입어 보기. ‘してもいいですか’는 ‘해도 되나요’예요.",
   },
 
   /* ── Day 22 ── */
@@ -704,7 +704,7 @@ const TRAVEL_SENTENCES = [
     ja: "風邪薬が必要です。",
     jaKana: "かぜぐすりがひつようです",
     jaKo: "카제구스리가 히츠요-데스",
-    jaTip: "‘風邪薬(かぜぐすり)’가 감기약. ‘〜が必要です’는 ~이 필요해요예요.",
+    jaTip: "‘風邪薬(かぜぐすり)’가 감기약. ‘〜が必要です’는 ‘~이 필요해요’예요.",
   },
   {
     id: 56, day: 28, category: "긴급/병원/분실",
