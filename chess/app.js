@@ -1,6 +1,6 @@
 import { Chess } from './vendor/chess.js';
-import { pieceSVG, GRADIENT_DEFS } from './pieces.js';
-import { PIECE_INFO, RULE_DEMOS, PUZZLES, LESSONS } from './data.js';
+import { pieceSVG, GRADIENT_DEFS } from './pieces.js?v=3';
+import { PIECE_INFO, RULE_DEMOS, PUZZLES, LESSONS } from './data.js?v=3';
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const PIECE_NAMES = { p: '폰', n: '나이트', b: '비숍', r: '룩', q: '퀸', k: '킹' };
