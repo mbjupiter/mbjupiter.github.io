@@ -10,10 +10,10 @@
   --brass: #b3853c;
   --danger: #b0442f;
   --ok: #1d7a5c;
-  --sq-light: #f1e3c6;
-  --sq-dark: #a97c54;
-  --sq-light-t: #f7ecd4;
-  --sq-dark-t: #b3865c;
+  --sq-light: #eeddba;
+  --sq-dark: #a4794f;
+  --sq-light-t: #f4e6c8;
+  --sq-dark-t: #b0855c;
   --shadow: 0 10px 30px rgba(58, 43, 24, .14);
   --radius: 18px;
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -146,7 +146,7 @@ body {
 .sq.dark { background: var(--sq-dark); }
 .board.interactive .sq { cursor: pointer; }
 
-.sq .pc { width: 94%; height: 94%; display: block; pointer-events: none; }
+.sq .pc { width: 100%; height: 100%; display: block; pointer-events: none; }
 
 /* overlays */
 .ov { position: absolute; inset: 0; pointer-events: none; }
