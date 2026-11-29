@@ -40,14 +40,14 @@ const SHAPES = {
   /* 나이트 */
   n: {
     shapes: [
-      '<path d="M12.7 32.3 C12.9 28.6 14.1 25.2 16.4 22.4 C17.7 20.9 18.5 19.5 18.9 18.0 C17.4 18.9 15.8 18.6 14.9 17.4 C13.9 16.1 14.2 14.4 15.6 13.2 C17.0 12.0 18.9 11.5 20.6 11.3 C21.2 9.9 22.1 8.8 23.2 8.0 L22.1 5.2 L25.4 7.9 C26.3 7.3 27.3 6.9 28.3 6.8 L28.1 3.9 L30.6 7.4 C34.0 8.6 36.5 11.4 37.3 15.0 C38.1 18.3 37.4 20.8 35.8 22.6 C34.8 23.7 34.0 24.5 33.4 25.6 C32.6 27.0 32.2 29.4 32.3 32.3 Z"/>'
+      '<path d="M12.8 32.6 C13.1 28.3 14.9 24.4 18.0 21.7 C20.4 19.5 22.1 17.1 22.6 13.9 C22.8 12.3 22.4 10.5 21.8 8.9 L23.4 4.4 L25.6 9.2 L27.0 4.6 L28.6 9.8 C32.0 10.8 35.2 13.6 37.4 17.4 C38.6 19.6 38.2 21.3 36.6 21.9 C35.0 22.5 33.0 22.3 31.2 23.8 C29.8 25.0 30.2 27.6 31.2 29.4 C31.8 30.4 32.2 31.4 32.4 32.6 Z"/>'
     ],
-    gloss: ['<path d="M31.0 10.2 C33.6 11.6 35.4 13.9 36.0 16.6 C36.2 17.4 36.2 18.1 36.1 18.7 C35.2 16.4 33.4 13.2 31.0 10.2 Z"/>'],
+    gloss: ['<path d="M30.6 10.6 C33.6 12.0 35.6 14.5 36.6 17.4 C36.9 18.3 36.9 19.1 36.7 19.8 C35.6 16.6 33.4 13.4 30.6 10.6 Z"/>'],
     details: [
-      '<circle class="pc-eye" cx="30.6" cy="13.2" r="1.1"/>',
-      '<path d="M35.6 16.6 C36.4 17.2 36.4 18.1 35.6 18.7"/>',
-      '<path d="M18.6 18.3 C20.4 19.4 22.6 19.5 24.4 18.4"/>',
-      '<path d="M21.9 10.4 C20.5 12.4 19.5 15.0 19.1 17.5"/>'
+      '<circle class="pc-eye" cx="30.6" cy="15.0" r="1.15"/>',
+      '<path d="M35.9 18.0 C36.7 18.4 36.7 19.3 35.9 19.7"/>',
+      '<path d="M22.9 14.6 C21.8 17.0 21.0 19.4 20.7 21.6"/>',
+      '<path d="M29.0 22.2 C30.0 24.2 30.4 26.6 30.2 29.0"/>'
     ]
   },
 
@@ -118,15 +118,15 @@ export const GRADIENT_DEFS = `
 <svg id="piece-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
   <defs>
     <linearGradient id="pgW" gradientUnits="userSpaceOnUse" x1="10" y1="2" x2="36" y2="42">
-      <stop offset="0" stop-color="#fffdf7"/>
-      <stop offset="0.42" stop-color="#f6eed9"/>
-      <stop offset="0.78" stop-color="#e2d3b3"/>
-      <stop offset="1" stop-color="#c3ad87"/>
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.34" stop-color="#fdf8ec"/>
+      <stop offset="0.72" stop-color="#eee3cb"/>
+      <stop offset="1" stop-color="#d2c2a3"/>
     </linearGradient>
     <linearGradient id="pgB" gradientUnits="userSpaceOnUse" x1="10" y1="2" x2="36" y2="42">
-      <stop offset="0" stop-color="#6a7280"/>
-      <stop offset="0.4" stop-color="#3d444f"/>
-      <stop offset="0.8" stop-color="#22272f"/>
+      <stop offset="0" stop-color="#818b99"/>
+      <stop offset="0.38" stop-color="#464d59"/>
+      <stop offset="0.78" stop-color="#262b33"/>
       <stop offset="1" stop-color="#12161c"/>
     </linearGradient>
   </defs>
