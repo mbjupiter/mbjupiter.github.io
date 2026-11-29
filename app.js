@@ -407,7 +407,7 @@
     if (complete) {
       var nextDay = viewDay + 1;
       els.dayDoneNote.textContent = nextDay <= TOTAL_DAYS
-        ? "Day " + viewDay + " 완료! 다음은 Day " + nextDay + " · " + (DAY_THEMES[nextDay] || "") + " 이에요."
+        ? "Day " + viewDay + " 완료! 다음은 Day " + nextDay + " · " + (DAY_THEMES[nextDay] || "") + " 차례예요."
         : "30일 코스의 마지막 날이에요. 전체 문장을 다시 둘러보며 복습해 보세요.";
     } else {
       els.dayDoneNote.textContent = state.recall
