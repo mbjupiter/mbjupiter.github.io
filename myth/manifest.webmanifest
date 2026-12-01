@@ -1,0 +1,28 @@
+{
+  "name": "신화 한 조각 — 하루 한 편, 그리스 로마 신화",
+  "short_name": "신화 한 조각",
+  "description": "시험 암기가 아니라 교양이 되는 그리스 로마 신화 38편. 오늘의 이야기, 신들의 세계·영웅·사랑·어원별 탐색, 그리스↔로마 이름표, 확인 퀴즈, 책갈피와 읽은 진도까지.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3efe4",
+  "theme_color": "#f3efe4",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

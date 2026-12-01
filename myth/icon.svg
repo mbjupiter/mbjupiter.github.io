@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="신화 한 조각">
+  <defs>
+    <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf6ec"/>
+      <stop offset="0.55" stop-color="#f2ecdd"/>
+      <stop offset="1" stop-color="#e6dcc6"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#2d7099"/>
+      <stop offset="1" stop-color="#17466a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#marble)"/>
+  <rect x="26" y="26" width="460" height="460" rx="84" fill="none" stroke="#cbbfa3" stroke-width="3" opacity="0.8"/>
+
+  <circle cx="256" cy="176" r="34" fill="none" stroke="#ad4f2c" stroke-width="9" opacity="0.85"/>
+  <g stroke="#ad4f2c" stroke-width="8" stroke-linecap="round" opacity="0.7">
+    <path d="M256 124v-14M256 242v-14M204 176h-14M322 176h-14"/>
+    <path d="M219 139l-10-10M293 213l-10-10M293 139l10-10M219 213l-10-10"/>
+  </g>
+
+  <g fill="url(#sea)">
+    <path d="M96 262 L256 178 L416 262 Z"/>
+    <rect x="96" y="262" width="320" height="16" rx="4"/>
+    <rect x="112" y="286" width="34" height="108" rx="6"/>
+    <rect x="187" y="286" width="34" height="108" rx="6"/>
+    <rect x="291" y="286" width="34" height="108" rx="6"/>
+    <rect x="366" y="286" width="34" height="108" rx="6"/>
+    <rect x="92" y="398" width="328" height="14" rx="5"/>
+    <rect x="108" y="416" width="296" height="12" rx="5"/>
+  </g>
+  <g fill="none" stroke="#a9853c" stroke-width="5" stroke-linecap="round" opacity="0.9">
+    <path d="M120 250h272"/>
+  </g>
+</svg>
