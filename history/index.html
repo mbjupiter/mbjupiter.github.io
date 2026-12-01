@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국사 한 모금 — 외우지 말고 읽는 한국사</title>
+<meta name="description" content="시험 공부가 아니라 상식이 넓어지는 한국사 이야기 34편. 오늘의 이야기, 시대·테마별 탐색, 가벼운 상식 퀴즈, 책갈피와 읽은 진도까지.">
+<meta name="theme-color" content="#f5eeda">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한국사 한 모금">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#/today" aria-label="오늘의 이야기로">
+      <span class="seal" aria-hidden="true">史</span>
+      <span class="brand-text">
+        <strong>한국사 한 모금</strong>
+        <small>외우지 않고, 한 편씩 읽는 이야기</small>
+      </span>
+    </a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="화면 밝기 바꾸기" title="화면 밝기 바꾸기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+    </button>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="주요 화면">
+    <a href="#/today" data-tab="today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+      <span>오늘</span>
+    </a>
+    <a href="#/list" data-tab="list">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="3" cy="6" r=".9"/><circle cx="3" cy="12" r=".9"/><circle cx="3" cy="18" r=".9"/></svg>
+      <span>이야기</span>
+    </a>
+    <a href="#/quiz" data-tab="quiz">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17.5" r=".9"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>퀴즈</span>
+    </a>
+    <a href="#/shelf" data-tab="shelf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>
+      <span>내 서재</span>
+    </a>
+  </nav>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

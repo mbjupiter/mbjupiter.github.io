@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="한국사 한 모금">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf4e4"/>
+      <stop offset="0.55" stop-color="#f3e9d2"/>
+      <stop offset="1" stop-color="#e9d9b8"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d7f69"/>
+      <stop offset="1" stop-color="#28594a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#paper)"/>
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="none" stroke="#cdb68e" stroke-width="3" opacity="0.75"/>
+  <g fill="none" stroke="url(#jade)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M132 196h248"/>
+    <path d="M132 196c0 60 34 104 124 104s124-44 124-104"/>
+    <path d="M256 300v62"/>
+    <path d="M206 384h100"/>
+  </g>
+  <g>
+    <rect x="300" y="286" width="126" height="126" rx="12" fill="#a83f31"/>
+    <rect x="308" y="294" width="110" height="110" rx="8" fill="none" stroke="#faf4e4" stroke-width="3" opacity="0.55"/>
+    <text x="363" y="384" font-family="'Batang','Nanum Myeongjo',serif" font-size="86" fill="#faf4e4" text-anchor="middle">史</text>
+  </g>
+</svg>

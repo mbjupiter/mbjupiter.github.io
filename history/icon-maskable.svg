@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="한국사 한 모금">
+  <rect width="512" height="512" fill="#f3e9d2"/>
+  <g fill="none" stroke="#2f6b58" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" transform="translate(256 246) scale(0.72) translate(-256 -246)">
+    <path d="M132 196h248"/>
+    <path d="M132 196c0 60 34 104 124 104s124-44 124-104"/>
+    <path d="M256 300v62"/>
+    <path d="M206 384h100"/>
+  </g>
+  <g transform="translate(256 256) scale(0.62) translate(-256 -256)">
+    <rect x="300" y="286" width="126" height="126" rx="12" fill="#a83f31"/>
+    <text x="363" y="384" font-family="'Batang','Nanum Myeongjo',serif" font-size="86" fill="#faf4e4" text-anchor="middle">史</text>
+  </g>
+</svg>

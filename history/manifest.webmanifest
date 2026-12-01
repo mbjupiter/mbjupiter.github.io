@@ -1,0 +1,28 @@
+{
+  "name": "한국사 한 모금 — 외우지 않고 읽는 한국사",
+  "short_name": "한국사 한 모금",
+  "description": "시험 공부가 아니라 상식이 넓어지는 한국사 이야기 34편. 오늘의 이야기, 시대·테마별 탐색, 가벼운 상식 퀴즈, 책갈피와 읽은 진도까지.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5eeda",
+  "theme_color": "#f5eeda",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
