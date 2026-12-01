@@ -80,7 +80,7 @@
   function readMinutes(s) {
     var chars = 0;
     (s.body || []).forEach(function (b) { chars += (b.p || b.q || b.h || "").length; });
-    return Math.max(1, Math.round(chars / 480));
+    return Math.max(1, Math.round(chars / 400));
   }
 
   /* ── 공통 ─────────────────────────────────────────── */
@@ -130,6 +130,8 @@
     var s = HISTORY[dayIndex()];
     var pct = Math.round((state.read.length / TOTAL) * 100);
     var last = state.last ? storyOf(state.last) : null;
+    /* 오늘 읽은 이야기를 ‘이어서’에 또 보여 주지 않는다 */
+    if (last && last.id === s.id) last = null;
 
     var html = "" +
       '<div class="today-date">📅 <b>' + todayText() + "</b></div>" +
@@ -340,7 +342,7 @@
 
   function startQuiz() {
     var pool = shuffle(HISTORY);
-    var n = Math.min(10, pool.length);
+    var n = Math.min(5, pool.length);
     quiz.order = pool.slice(0, n).map(function (s) {
       /* 보기도 섞고 정답 위치를 다시 계산한다 */
       var opts = s.quiz.o.map(function (t, i) { return { t: t, ok: i === s.quiz.a }; });
@@ -363,11 +365,11 @@
     if (!quiz.order.length) {
       view.innerHTML =
         '<h1 class="page-title">상식 퀴즈</h1>' +
-        '<p class="page-sub">읽은 이야기에서 열 문제를 골라 냅니다. 시험 아니니까 편하게.</p>' +
+        '<p class="page-sub">이야기 서른네 편에서 다섯 문제를 골라 냅니다. 시험 아니니까 편하게.</p>' +
         '<div class="quiz-box" style="text-align:center;padding:30px 20px">' +
           '<div style="font-size:2.2rem;margin-bottom:10px">🎯</div>' +
           '<p style="margin:0 0 18px;color:var(--ink-soft);font-size:.92rem">' +
-            "한 라운드에 10문제, 넉넉히 3분이면 끝납니다.<br>틀려도 해설을 보면 한 편이 더 남습니다." +
+            "한 라운드에 다섯 문제, 2분이면 끝납니다.<br>틀려도 해설을 보면 한 편이 더 남습니다." +
           "</p>" +
           '<button class="btn primary block" data-act="quiz-start">퀴즈 시작하기</button>' +
           (state.best ? '<p class="tiny muted" style="margin:14px 0 0">지금까지 최고점 ' + state.best + "점</p>" : "") +
@@ -526,7 +528,10 @@
     /* 탭 표시 */
     var tab = page === "story" ? "list" : page;
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar a"), function (a) {
-      a.classList.toggle("on", a.getAttribute("data-tab") === tab);
+      var on = a.getAttribute("data-tab") === tab;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
   }
 
@@ -548,8 +553,11 @@
     } else if (act === "bookmark") {
       var id = Number(el.getAttribute("data-id"));
       toggle(state.marks, id);
-      toast(has(state.marks, id) ? "책갈피에 담았습니다" : "책갈피에서 뺐습니다");
-      renderStory(id);
+      var on = has(state.marks, id);
+      toast(on ? "책갈피에 담았습니다" : "책갈피에서 뺐습니다");
+      /* 읽던 자리를 잃지 않도록 버튼만 바꾼다 */
+      el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg> ' +
+        (on ? "책갈피에 담김" : "책갈피");
     } else if (act === "quiz-opt") {
       var key = el.getAttribute("data-key");
       answered[key] = Number(el.getAttribute("data-opt"));
