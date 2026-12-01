@@ -45,6 +45,14 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 30px -22px #000;
 }
 
+[data-theme="dark"] .btn.primary,
+[data-theme="dark"] .chip.on,
+[data-theme="dark"] .opt.correct .num,
+[data-theme="dark"] .seal,
+[data-theme="dark"] .btn.dan { color: #17140e; }
+
+[data-theme="dark"] .hero::after { opacity: .3; }
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
 
