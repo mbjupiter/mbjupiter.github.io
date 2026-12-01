@@ -31,7 +31,9 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== location.origin) return;
 
   event.respondWith(
-    fetch(event.request)
+    /* no-cache 로 서버에 다시 물어보고, 바뀐 게 없으면 304로 가볍게 끝난다.
+       GitHub Pages가 10분 캐시를 걸어 두어도 새 내용이 바로 반영된다. */
+    fetch(new Request(event.request.url, { cache: "no-cache", credentials: "same-origin" }))
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(event.request, copy)).catch(() => {});
